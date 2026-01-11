@@ -10,7 +10,11 @@ export default function App() {
       return;
     }
 
-    let apiKey = "0efe44b5bd0f05cef23bb3f2112d8456";
+    const apiKey = import.meta.env.VITE_WEATHER_API_KEY;
+
+console.log(import.meta.env.VITE_WEATHER_API_KEY);
+
+
     let response = await fetch(
       `https://api.openweathermap.org/data/2.5/weather?q=${WeatherSearch}&units=metric&appid=${apiKey}`
     );
@@ -100,9 +104,9 @@ export default function App() {
                   <div className="mb-6 md:mb-0 md:mr-8">
                     <div className="flex items-center mb-2">
                       <h2 className="text-2xl md:text-3xl font-bold">
-                        <h2>
+
                           {WeatherData.name},{WeatherData.sys.country}
-                        </h2>
+
                       </h2>
                       <i className="fas fa-map-marker-alt ml-3 text-yellow-300"></i>
                     </div>
